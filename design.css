@@ -100,3 +100,34 @@ address { font-style: normal; }
 }
 .card:focus-within { box-shadow: 0 0 0 3px #f59e0b; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ===== Stage 4: Media queries and container queries ===== */
+/* Tablet */
+@media (min-width: 600px) {
+  .category-grid { grid-template-columns: repeat(4, 1fr); }
+  .restaurant-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 768px) {
+  .menu-grid { grid-template-columns: repeat(2, 1fr); }
+  .hero { padding-block: 4rem; }
+}
+/* Desktop */
+@media (min-width: 1024px) {
+  .category-grid { grid-template-columns: repeat(8, 1fr); }
+  .restaurant-grid { grid-template-columns: repeat(3, 1fr); }
+  .card-item.featured { grid-column: span 2; }
+  .menu-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Container queries: each card adapts to the width of its own grid cell */
+.card-item { container: card / inline-size; }
+
+@container card (min-width: 320px) {
+  .desc { display: block; }
+}
+@container card (min-width: 560px) {
+  .card { flex-direction: row; }
+  .thumb { flex: 0 0 42%; height: auto; font-size: 5rem; }
+  .card-body { padding: 1.5rem; justify-content: center; }
+  .card-body h3 { font-size: 1.6rem; }
+}
