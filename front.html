@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="FoodieHub: discover restaurants, browse food categories and explore menus near you.">
+<title>FoodieHub | Restaurant Discovery and Food Ordering</title>
+<link rel="stylesheet" href="design.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <a class="logo" href="#top"><span aria-hidden="true">🍴</span> FoodieHub</a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+    <ul>
+      <li><a href="#categories">Categories</a></li>
+      <li><a href="#restaurants">Restaurants</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <a class="btn cart" href="#menu"><span aria-hidden="true">🛒</span> Cart (0)</a>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <h1 id="hero-title">Hungry? Discover great food near you</h1>
+    <p>Explore restaurants, browse menus and order your favourites.</p>
+    <form class="search" action="#" role="search">
+      <label for="search">Search restaurants or dishes</label>
+      <div class="search-row">
+        <input type="search" id="search" name="q" placeholder="Try pizza, biryani or burgers">
+        <button type="submit" class="btn">Search</button>
+      </div>
+    </form>
+  </section>
+
+  <section id="categories" aria-labelledby="categories-title">
+    <h2 id="categories-title">Food Categories</h2>
+    <ul class="category-grid">
+      <li><a href="#restaurants"><span class="emoji" aria-hidden="true">🍕</span> Pizza</a></li>
+      <li><a href="#restaurants"><span class="emoji" aria-hidden="true">🍔</span> Burgers</a></li>
+      <li><a href="#restaurants"><span class="emoji" aria-hidden="true">🍛</span> Biryani</a></li>
+      <li><a href="#restaurants"><span class="emoji" aria-hidden="true">🍜</span> Chinese</a></li>
+      <li><a href="#restaurants"><span class="emoji" aria-hidden="true">🥗</span> Healthy</a></li>
+      <li><a href="#restaurants"><span class="emoji" aria-hidden="true">🍰</span> Desserts</a></li>
+      <li><a href="#restaurants"><span class="emoji" aria-hidden="true">🥞</span> South Indian</a></li>
+      <li><a href="#restaurants"><span class="emoji" aria-hidden="true">☕</span> Beverages</a></li>
+    </ul>
+  </section>
+
+  <section id="restaurants" class="alt" aria-labelledby="restaurants-title">
+    <h2 id="restaurants-title">Popular Restaurants</h2>
+    <ul class="restaurant-grid">
+      <li class="card-item featured">
+        <article class="card">
+          <div class="thumb t1" aria-hidden="true">🍛</div>
+          <div class="card-body">
+            <p class="tag">Featured</p>
+            <h3>Spice Garden</h3>
+            <p class="cuisine">North Indian, Biryani</p>
+            <p class="desc">Slow-cooked dum biryani and tandoor classics, made fresh every day.</p>
+            <ul class="meta"><li>⭐ 4.6</li><li>30 min</li><li>₹400 for two</li></ul>
+            <a class="card-link" href="#menu">View menu<span class="visually-hidden"> for Spice Garden</span></a>
+          </div>
+        </article>
+      </li>
+      <li class="card-item">
+        <article class="card">
+          <div class="thumb t2" aria-hidden="true">🍕</div>
+          <div class="card-body">
+            <h3>Pizza Planet</h3>
+            <p class="cuisine">Pizza, Italian</p>
+            <p class="desc">Wood-fired pizzas with fresh toppings and extra cheese.</p>
+            <ul class="meta"><li>⭐ 4.4</li><li>25 min</li><li>₹350 for two</li></ul>
+            <a class="card-link" href="#menu">View menu<span class="visually-hidden"> for Pizza Planet</span></a>
+          </div>
+        </article>
+      </li>
+      <li class="card-item">
+        <article class="card">
+          <div class="thumb t3" aria-hidden="true">🍔</div>
+          <div class="card-body">
+            <h3>Burger Barn</h3>
+            <p class="cuisine">Burgers, Fast Food</p>
+            <p class="desc">Juicy burgers, crispy fries and thick shakes.</p>
+            <ul class="meta"><li>⭐ 4.2</li><li>20 min</li><li>₹250 for two</li></ul>
+            <a class="card-link" href="#menu">View menu<span class="visually-hidden"> for Burger Barn</span></a>
+          </div>
+        </article>
+      </li>
+      <li class="card-item">
+        <article class="card">
+          <div class="thumb t4" aria-hidden="true">🍜</div>
+          <div class="card-body">
+            <h3>Dragon Wok</h3>
+            <p class="cuisine">Chinese, Asian</p>
+            <p class="desc">Hakka noodles, manchurian and sizzling stir-fries.</p>
+            <ul class="meta"><li>⭐ 4.3</li><li>35 min</li><li>₹450 for two</li></ul>
+            <a class="card-link" href="#menu">View menu<span class="visually-hidden"> for Dragon Wok</span></a>
+          </div>
+        </article>
+      </li>
+      <li class="card-item">
+        <article class="card">
+          <div class="thumb t5" aria-hidden="true">🥗</div>
+          <div class="card-body">
+            <h3>Green Bowl</h3>
+            <p class="cuisine">Healthy, Salads</p>
+            <p class="desc">Fresh salad bowls, smoothies and low-oil meals.</p>
+            <ul class="meta"><li>⭐ 4.5</li><li>25 min</li><li>₹300 for two</li></ul>
+            <a class="card-link" href="#menu">View menu<span class="visually-hidden"> for Green Bowl</span></a>
+          </div>
+        </article>
+      </li>
+      <li class="card-item">
+        <article class="card">
+          <div class="thumb t6" aria-hidden="true">🍰</div>
+          <div class="card-body">
+            <h3>Sweet Tooth</h3>
+            <p class="cuisine">Desserts, Bakery</p>
+            <p class="desc">Cakes, brownies and ice-cream sundaes.</p>
+            <ul class="meta"><li>⭐ 4.7</li><li>30 min</li><li>₹200 for two</li></ul>
+            <a class="card-link" href="#menu">View menu<span class="visually-hidden"> for Sweet Tooth</span></a>
+          </div>
+        </article>
+      </li>
+      <li class="card-item">
+        <article class="card">
+          <div class="thumb t7" aria-hidden="true">🥞</div>
+          <div class="card-body">
+            <h3>Dosa Corner</h3>
+            <p class="cuisine">South Indian</p>
+            <p class="desc">Crispy dosas, soft idlis and filter coffee.</p>
+            <ul class="meta"><li>⭐ 4.4</li><li>20 min</li><li>₹200 for two</li></ul>
+            <a class="card-link" href="#menu">View menu<span class="visually-hidden"> for Dosa Corner</span></a>
+          </div>
+        </article>
+      </li>
+      <li class="card-item">
+        <article class="card">
+          <div class="thumb t8" aria-hidden="true">☕</div>
+          <div class="card-body">
+            <h3>Brew and Bites</h3>
+            <p class="cuisine">Cafe, Beverages</p>
+            <p class="desc">Coffee, cold brews, sandwiches and snacks.</p>
+            <ul class="meta"><li>⭐ 4.1</li><li>15 min</li><li>₹250 for two</li></ul>
+            <a class="card-link" href="#menu">View menu<span class="visually-hidden"> for Brew and Bites</span></a>
+          </div>
+        </article>
+      </li>
+    </ul>
+  </section>
+
+  <section id="menu" aria-labelledby="menu-title">
+    <h2 id="menu-title">Popular Menu Items</h2>
+    <ul class="menu-grid">
+      <li class="menu-item"><div><h3>Paneer Tikka Pizza</h3><p>Pizza Planet, 8 inch</p></div><span class="price">₹299</span></li>
+      <li class="menu-item"><div><h3>Chicken Dum Biryani</h3><p>Spice Garden, serves 1</p></div><span class="price">₹249</span></li>
+      <li class="menu-item"><div><h3>Classic Veg Burger</h3><p>Burger Barn, with fries</p></div><span class="price">₹149</span></li>
+      <li class="menu-item"><div><h3>Hakka Noodles</h3><p>Dragon Wok, full plate</p></div><span class="price">₹179</span></li>
+      <li class="menu-item"><div><h3>Masala Dosa</h3><p>Dosa Corner, with chutney</p></div><span class="price">₹99</span></li>
+      <li class="menu-item"><div><h3>Brownie Sundae</h3><p>Sweet Tooth, with ice cream</p></div><span class="price">₹159</span></li>
+    </ul>
+  </section>
+</main>
+
+<footer id="contact" class="site-footer">
+  <p class="logo-footer">FoodieHub</p>
+  <address>Support: <a href="tel:+914012345678">040 1234 5678</a> | <a href="mailto:help@foodiehub.example">help@foodiehub.example</a></address>
+  <p><small>&copy; 2026 FoodieHub</small></p>
+</footer>
+
+<script src="menu.js"></script>
+</body>
+</html>

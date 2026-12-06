@@ -1,0 +1,64 @@
+/* ===== Stage 1: Base styles (mobile-first, plain layout) ===== */
+:root { --brand:#c2410c; --brand-dark:#9a3412; --ink:#1c1917; --muted:#57534e; --cream:#fff7ed; --line:#e7e5e4; --green:#15803d; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; color: var(--ink); background: #fff; line-height: 1.5; }
+ul { list-style: none; margin: 0; padding: 0; }
+a { color: var(--brand-dark); }
+h1, h2, h3 { line-height: 1.2; margin: 0 0 .5rem; }
+p { margin: 0 0 .5rem; }
+
+.skip-link { position: absolute; left: -999px; top: 0; background: #fff; color: var(--ink); padding: .6rem 1rem; font-weight: 700; z-index: 50; }
+.skip-link:focus { left: .5rem; top: .5rem; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: 3px solid #f59e0b; outline-offset: 3px; }
+
+.btn { display: inline-block; background: var(--brand); color: #fff; border: 2px solid var(--brand); padding: .7rem 1.1rem; border-radius: 8px; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+
+.site-header, section, .site-footer { padding-inline: max(1rem, calc((100% - 1200px) / 2)); }
+section { padding-block: 2.5rem; scroll-margin-top: 5rem; }
+section.alt { background: var(--cream); }
+section > h2 { font-size: clamp(1.5rem, 4vw, 2rem); margin-bottom: 1.25rem; }
+
+.site-header { background: #fff; border-bottom: 1px solid var(--line); padding-block: .75rem; }
+.logo { font-size: 1.4rem; font-weight: 800; color: var(--brand-dark); text-decoration: none; }
+.menu-toggle { font: inherit; }
+
+.hero { background: linear-gradient(135deg, #9a3412, #c2410c); color: #fff; padding-block: 2.5rem; }
+.hero h1 { font-size: clamp(1.75rem, 6vw, 3rem); max-width: 18ch; }
+.hero p { max-width: 40rem; }
+.search { margin-top: 1rem; max-width: 36rem; }
+.search label { display: block; font-weight: 700; margin-bottom: .4rem; }
+.search-row { display: flex; flex-wrap: wrap; gap: .5rem; }
+.search input { flex: 1 1 12rem; padding: .8rem; border: 2px solid #fff; border-radius: 8px; font: inherit; }
+.search .btn { background: var(--ink); border-color: var(--ink); }
+
+.category-grid li, .restaurant-grid li, .menu-grid li { margin-bottom: .75rem; }
+.category-grid a { display: flex; flex-direction: column; align-items: center; gap: .25rem; padding: 1rem; background: var(--cream); border: 1px solid #fed7aa; border-radius: 12px; text-decoration: none; color: var(--ink); font-weight: 700; text-align: center; }
+.emoji { font-size: 2rem; }
+
+.card { display: flex; flex-direction: column; height: 100%; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.thumb { display: grid; place-items: center; height: 9rem; font-size: 3.5rem; background: linear-gradient(135deg, #fed7aa, #fdba74); }
+.t2 { background: linear-gradient(135deg, #fecaca, #fca5a5); }
+.t3 { background: linear-gradient(135deg, #fde68a, #fcd34d); }
+.t4 { background: linear-gradient(135deg, #fecdd3, #fda4af); }
+.t5 { background: linear-gradient(135deg, #bbf7d0, #86efac); }
+.t6 { background: linear-gradient(135deg, #fbcfe8, #f9a8d4); }
+.t7 { background: linear-gradient(135deg, #fef3c7, #fde68a); }
+.t8 { background: linear-gradient(135deg, #e7e5e4, #d6d3d1); }
+.card-body { display: flex; flex-direction: column; gap: .35rem; flex: 1; padding: 1rem; }
+.card-body h3 { margin: 0; font-size: 1.25rem; }
+.cuisine { color: var(--muted); margin: 0; }
+.desc { display: none; margin: 0; }
+.tag { align-self: flex-start; background: var(--brand-dark); color: #fff; font-size: .8rem; font-weight: 700; padding: .1rem .6rem; border-radius: 999px; margin: 0; }
+.meta { display: flex; flex-wrap: wrap; gap: .25rem 1rem; font-size: .9rem; }
+.card-link { margin-top: auto; padding-top: .5rem; font-weight: 700; }
+
+.menu-item { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; padding: 1rem; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+.menu-item h3 { font-size: 1.05rem; margin: 0; }
+.menu-item p { color: var(--muted); margin: 0; font-size: .9rem; }
+.price { font-weight: 800; color: var(--green); white-space: nowrap; }
+
+.site-footer { background: var(--ink); color: #fff; padding-block: 2rem; text-align: center; }
+.site-footer a { color: #fff; }
+.logo-footer { font-size: 1.3rem; font-weight: 800; }
+address { font-style: normal; }
