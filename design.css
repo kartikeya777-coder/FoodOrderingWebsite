@@ -83,3 +83,20 @@ address { font-style: normal; }
   .site-nav ul { flex-direction: row; justify-content: center; gap: .5rem; }
   .cart { order: 2; }
 }
+
+/* ===== Stage 3: Grid layouts and hover effects (mobile-first) ===== */
+.category-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(.75rem, 2vw, 1.25rem); }
+.restaurant-grid { display: grid; grid-template-columns: 1fr; gap: clamp(1rem, 2.5vw, 1.75rem); }
+.menu-grid { display: grid; grid-template-columns: 1fr; gap: clamp(.75rem, 2vw, 1.25rem); }
+.category-grid li, .restaurant-grid li, .menu-grid li { margin: 0; }
+
+@media (hover: hover) {
+  .card { transition: transform .2s ease, box-shadow .2s ease; }
+  .card:hover { transform: translateY(-6px); box-shadow: 0 14px 28px rgba(0, 0, 0, .15); }
+  .category-grid a { transition: background-color .2s ease, transform .2s ease; }
+  .category-grid a:hover { background: #fed7aa; transform: translateY(-3px); }
+  .menu-item { transition: border-color .2s ease; }
+  .menu-item:hover { border-color: var(--brand); }
+}
+.card:focus-within { box-shadow: 0 0 0 3px #f59e0b; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
