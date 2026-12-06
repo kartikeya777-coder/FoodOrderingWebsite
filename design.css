@@ -62,3 +62,72 @@ section > h2 { font-size: clamp(1.5rem, 4vw, 2rem); margin-bottom: 1.25rem; }
 .site-footer a { color: #fff; }
 .logo-footer { font-size: 1.3rem; font-weight: 800; }
 address { font-style: normal; }
+
+/* ===== Stage 2: Header and navigation (Flexbox, mobile-first) ===== */
+.site-header { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; }
+.logo { flex: 1 1 auto; font-size: 1.15rem; }
+.cart { order: 1; padding: .45rem .7rem; font-size: .9rem; }
+.menu-toggle { order: 2; background: var(--cream); color: var(--brand-dark); border: 2px solid var(--brand); border-radius: 8px; padding: .4rem .7rem; font-size: .9rem; font-weight: 700; cursor: pointer; }
+.site-nav { order: 3; flex: 1 0 100%; display: none; }
+.site-nav.open { display: block; }
+.site-nav ul { display: flex; flex-direction: column; gap: .25rem; }
+.site-nav a { display: block; padding: .75rem; border-radius: 8px; color: var(--ink); font-weight: 600; text-decoration: none; }
+.site-nav a:hover { background: var(--cream); }
+
+@media (min-width: 768px) {
+  .menu-toggle { display: none; }
+  .logo { flex: 0 0 auto; font-size: 1.4rem; }
+  .cart, .menu-toggle { font-size: 1rem; }
+  .cart { padding: .5rem .9rem; }
+  .site-nav { display: block; order: 1; flex: 1 1 auto; }
+  .site-nav ul { flex-direction: row; justify-content: center; gap: .5rem; }
+  .cart { order: 2; }
+}
+
+/* ===== Stage 3: Grid layouts and hover effects (mobile-first) ===== */
+.category-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(.75rem, 2vw, 1.25rem); }
+.restaurant-grid { display: grid; grid-template-columns: 1fr; gap: clamp(1rem, 2.5vw, 1.75rem); }
+.menu-grid { display: grid; grid-template-columns: 1fr; gap: clamp(.75rem, 2vw, 1.25rem); }
+.category-grid li, .restaurant-grid li, .menu-grid li { margin: 0; }
+
+@media (hover: hover) {
+  .card { transition: transform .2s ease, box-shadow .2s ease; }
+  .card:hover { transform: translateY(-6px); box-shadow: 0 14px 28px rgba(0, 0, 0, .15); }
+  .category-grid a { transition: background-color .2s ease, transform .2s ease; }
+  .category-grid a:hover { background: #fed7aa; transform: translateY(-3px); }
+  .menu-item { transition: border-color .2s ease; }
+  .menu-item:hover { border-color: var(--brand); }
+}
+.card:focus-within { box-shadow: 0 0 0 3px #f59e0b; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ===== Stage 4: Media queries and container queries ===== */
+/* Tablet */
+@media (min-width: 600px) {
+  .category-grid { grid-template-columns: repeat(4, 1fr); }
+  .restaurant-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 768px) {
+  .menu-grid { grid-template-columns: repeat(2, 1fr); }
+  .hero { padding-block: 4rem; }
+}
+/* Desktop */
+@media (min-width: 1024px) {
+  .category-grid { grid-template-columns: repeat(8, 1fr); }
+  .restaurant-grid { grid-template-columns: repeat(3, 1fr); }
+  .card-item.featured { grid-column: span 2; }
+  .menu-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Container queries: each card adapts to the width of its own grid cell */
+.card-item { container: card / inline-size; }
+
+@container card (min-width: 320px) {
+  .desc { display: block; }
+}
+@container card (min-width: 560px) {
+  .card { flex-direction: row; }
+  .thumb { flex: 0 0 42%; height: auto; font-size: 5rem; }
+  .card-body { padding: 1.5rem; justify-content: center; }
+  .card-body h3 { font-size: 1.6rem; }
+}
